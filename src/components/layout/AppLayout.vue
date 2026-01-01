@@ -1,20 +1,20 @@
 <template>
-  <div class="layout-wrapper">
+  <div class="cp-layout-wrapper">
     <!-- Menu Overlay for Mobile -->
-    <div class="menu-overlay" :class="{ show: !sidebarStore.isCollapsed }" @click="sidebarStore.collapse"></div>
+    <div class="cp-menu-overlay" :class="{ show: !sidebarStore.isCollapsed }" @click="sidebarStore.collapse"></div>
 
     <!-- Dual Sidebar Container -->
-    <div class="app-menu">
+    <div class="cp-app-menu">
       <!-- Primary Sidebar (Icons) -->
-      <div class="primary-sidebar">
-        <div class="brand-logo">
+      <div class="cp-primary-sidebar">
+        <div class="cp-brand-logo">
           <i class="ri-command-line"></i>
         </div>
         <nav>
-          <router-link to="/" class="nav-icon-link" title="Dashboard" @click="handleIconClick(null)">
+          <router-link to="/" class="cp-nav-icon-link" title="Dashboard" @click="handleIconClick(null)">
             <i class="ri-dashboard-2-line"></i>
           </router-link>
-          <div class="nav-icon-link" :class="{ active: sidebarStore.activeMenu === 'pages' }" 
+          <div class="cp-nav-icon-link" :class="{ active: sidebarStore.activeMenu === 'pages' }" 
                @click="handleIconClick('pages')" title="Pages">
             <i class="ri-pages-line"></i>
           </div>
@@ -22,48 +22,48 @@
       </div>
 
       <!-- Secondary Sidebar (Menu) -->
-      <div class="secondary-sidebar" :class="{ show: sidebarStore.activeMenu }">
-        <div v-if="sidebarStore.activeMenu === 'pages'" class="submenu-content">
-          <div class="submenu-title" style="font-size: 16px; margin-bottom: 20px;">Pages</div>
+      <div class="cp-secondary-sidebar" :class="{ show: sidebarStore.activeMenu }">
+        <div v-if="sidebarStore.activeMenu === 'pages'" class="cp-submenu-content">
+          <div class="cp-submenu-title" style="font-size: 16px; margin-bottom: 20px;">Pages</div>
           
-          <div class="submenu-title" style="font-size: 13px; text-transform: none; font-weight: 600;">Management</div>
-          <ul class="submenu-list">
-            <li><router-link to="/users" class="submenu-link" active-class="active">Users</router-link></li>
-            <li><router-link to="/profile" class="submenu-link" active-class="active">Profile</router-link></li>
+          <div class="cp-submenu-title" style="font-size: 13px; text-transform: none; font-weight: 600;">Management</div>
+          <ul class="cp-submenu-list">
+            <li><router-link to="/users" class="cp-submenu-link" active-class="active">Users</router-link></li>
+            <li><router-link to="/profile" class="cp-submenu-link" active-class="active">Profile</router-link></li>
           </ul>
         </div>
       </div>
     </div>
 
     <!-- Main Content -->
-    <div class="main-content">
+    <div class="cp-main-content">
       <!-- Topbar -->
-      <header class="page-topbar">
-        <div class="topbar-left">
-          <button v-if="sidebarStore.activeMenu" class="topbar-btn" @click="toggleSidebar">
+      <header class="cp-page-topbar">
+        <div class="cp-topbar-left">
+          <button v-if="sidebarStore.activeMenu" class="cp-topbar-btn" @click="toggleSidebar">
             <i :class="sidebarStore.activeMenu ? 'ri-close-line' : 'ri-menu-2-fill'"></i>
           </button>
         </div>
 
-        <div class="topbar-center">
-          <div class="search-box-wrapper">
-            <i class="ri-search-line search-icon-overlay"></i>
+        <div class="cp-topbar-center">
+          <div class="cp-search-box-wrapper">
+            <i class="ri-search-line cp-search-icon-overlay"></i>
             <input type="text" placeholder="Search..." readonly>
           </div>
         </div>
 
-        <div class="topbar-right">
-          <button class="topbar-btn" @click="themeStore.cycleTheme" title="Cycle Theme">
+        <div class="cp-topbar-right">
+          <button class="cp-topbar-btn" @click="themeStore.cycleTheme" title="Cycle Theme">
             <i :class="themeIcon"></i>
           </button>
 
-          <button class="topbar-btn" @click="toggleFullscreen" title="Toggle Fullscreen">
+          <button class="cp-topbar-btn" @click="toggleFullscreen" title="Toggle Fullscreen">
             <i class="ri-fullscreen-line"></i>
           </button>
 
-          <div class="user-dropdown">
-            <div class="user-trigger" @click="showUserMenu = !showUserMenu">
-              <div class="user-avatar-circle">
+          <div class="cp-user-dropdown">
+            <div class="cp-user-trigger" @click="showUserMenu = !showUserMenu">
+              <div class="cp-user-avatar-circle">
                 <i class="ri-user-3-line"></i>
               </div>
               <div style="text-align: left; line-height: 1.2;">
@@ -72,23 +72,23 @@
               </div>
             </div>
 
-            <div class="dropdown-menu" :class="{ show: showUserMenu }">
-              <div class="dropdown-header">
+            <div class="cp-dropdown-menu" :class="{ show: showUserMenu }">
+              <div class="cp-dropdown-header">
                 <h6 style="margin:0; font-size:13px; color:var(--text-primary);">Welcome Admin!</h6>
               </div>
-              <router-link to="/profile" class="dropdown-item" @click="showUserMenu = false">
+              <router-link to="/profile" class="cp-dropdown-item" @click="showUserMenu = false">
                 <i class="ri-user-line"></i> Profile
               </router-link>
-              <a href="#" class="dropdown-item"><i class="ri-settings-2-line"></i> Settings</a>
+              <a href="#" class="cp-dropdown-item"><i class="ri-settings-2-line"></i> Settings</a>
               <div style="border-top:1px solid var(--border-color); margin: 4px 0;"></div>
-              <a href="#" class="dropdown-item"><i class="ri-logout-box-r-line"></i> Logout</a>
+              <a href="#" class="cp-dropdown-item"><i class="ri-logout-box-r-line"></i> Logout</a>
             </div>
           </div>
         </div>
       </header>
 
       <!-- Page Content -->
-      <div class="page-content">
+      <div class="cp-page-content">
         <router-view />
       </div>
     </div>
@@ -167,7 +167,7 @@ function getToastIcon(type) {
 
 // Close user menu when clicking outside
 function handleClickOutside(e) {
-  if (!e.target.closest('.user-dropdown')) {
+  if (!e.target.closest('.cp-user-dropdown')) {
     showUserMenu.value = false
   }
 }
@@ -175,9 +175,9 @@ function handleClickOutside(e) {
 // Update body class when sidebar state changes
 function updateBodyClass() {
   if (sidebarStore.activeMenu) {
-    document.body.classList.add('submenu-open')
+    document.body.classList.add('cp-submenu-open')
   } else {
-    document.body.classList.remove('submenu-open')
+    document.body.classList.remove('cp-submenu-open')
   }
 }
 
@@ -194,7 +194,7 @@ onMounted(() => {
 
 onUnmounted(() => {
   document.removeEventListener('click', handleClickOutside)
-  document.body.classList.remove('submenu-open')
+  document.body.classList.remove('cp-submenu-open')
 })
 </script>
 

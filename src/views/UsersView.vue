@@ -1,8 +1,8 @@
 <template>
   <div>
     <h4 style="margin: 0 0 24px 0; font-size: 20px; font-weight: 600;">Users</h4>
-    <div class="card">
-      <div class="card-body">
+    <div class="cp-card">
+      <div class="cp-card-body">
         <p>Users page - Coming soon</p>
       </div>
     </div>

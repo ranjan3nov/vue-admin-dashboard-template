@@ -1,8 +1,8 @@
 <template>
-  <div class="auth-page-wrapper">
-    <div class="auth-cover-wrapper">
-      <div class="auth-bg"></div>
-      <div class="auth-form">
+  <div class="cp-auth-page-wrapper">
+    <div class="cp-auth-cover-wrapper">
+      <div class="cp-auth-bg"></div>
+      <div class="cp-auth-form">
         <router-view />
       </div>
     </div>
