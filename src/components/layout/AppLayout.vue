@@ -96,24 +96,24 @@
     <!-- Global Search Modal -->
     <Dialog v-model:visible="searchVisible" modal :showHeader="false" :style="{ width: '50vw' }" :breakpoints="{ '960px': '75vw', '641px': '100vw' }">
       <div class="p-4">
-        <div class="flex items-center border-b pb-2 mb-4">
-          <i class="pi pi-search text-xl mr-3 text-gray-500"></i>
+        <div class="flex align-items-center border-bottom-1 pb-2 mb-4 surface-border">
+          <i class="pi pi-search text-xl mr-3 text-500"></i>
           <InputText v-model="searchQuery" placeholder="Search..." class="w-full border-none shadow-none text-lg" autofocus autocomplete="off" @keydown.esc="searchVisible = false" />
           <Button icon="pi pi-times" text rounded severity="secondary" @click="searchVisible = false" />
         </div>
         
         <div v-if="searchQuery" class="search-results">
-          <h6 class="text-sm font-semibold text-gray-500 mb-2">Results</h6>
+          <h6 class="text-sm font-semibold text-500 mb-2">Results</h6>
           <ul class="list-none p-0 m-0">
-            <li v-for="item in filteredResults" :key="item.label" class="p-2 hover:bg-gray-100 rounded cursor-pointer flex items-center" @click="navigateTo(item.to)">
-              <i :class="[item.icon, 'mr-3 text-gray-600']"></i>
+            <li v-for="item in filteredResults" :key="item.label" class="p-2 hover:surface-hover border-round cursor-pointer flex align-items-center" @click="navigateTo(item.to)">
+              <i :class="[item.icon, 'mr-3 text-600']"></i>
               <span>{{ item.label }}</span>
             </li>
-            <li v-if="filteredResults.length === 0" class="text-gray-500 italic p-2">No results found</li>
+            <li v-if="filteredResults.length === 0" class="text-500 italic p-2">No results found</li>
           </ul>
         </div>
         <div v-else>
-           <h6 class="text-sm font-semibold text-gray-500 mb-2">Recent Pages</h6>
+           <h6 class="text-sm font-semibold text-500 mb-2">Recent Pages</h6>
            <div class="flex flex-wrap gap-2">
              <Tag value="Users" severity="info" class="cursor-pointer" @click="navigateTo('/users')" />
              <Tag value="Profile" severity="secondary" class="cursor-pointer" @click="navigateTo('/profile')" />

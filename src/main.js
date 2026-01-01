@@ -9,6 +9,8 @@ import Aura from '@primevue/themes/aura'
 import ToastService from 'primevue/toastservice'
 import ConfirmationService from 'primevue/confirmationservice'
 
+import 'primeflex/primeflex.css'
+
 // Import global styles
 import './styles/global.css'
 import './styles/layout.css'

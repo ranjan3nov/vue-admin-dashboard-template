@@ -2,8 +2,8 @@
   <div>
     <h4 style="margin: 0 0 24px 0; font-size: 20px; font-weight: 600;">Dashboard</h4>
     
-    <div class="cp-row">
-      <div class="cp-col-12">
+    <div class="grid">
+      <div class="col-12">
         <div class="cp-card">
           <div class="cp-card-body" style="padding: 40px; text-align: center;">
             <i class="ri-dashboard-line" style="font-size: 64px; color: var(--color-primary); margin-bottom: 20px;"></i>

@@ -1,61 +1,52 @@
 <template>
   <div class="profile-view">
-    <div class="cp-row">
+    <div class="grid">
       <!-- Profile Card -->
-      <div class="cp-col-4">
-        <div class="cp-card h-full">
-          <div class="cp-card-body flex flex-col items-center text-center">
-            <div class="cp-user-avatar-circle" style="width: 100px; height: 100px; font-size: 40px; margin-bottom: 1rem;">
-              <i class="ri-user-3-line"></i>
+      <div class="col-12 md:col-4">
+        <div class="surface-card shadow-2 border-round h-full p-4">
+          <div class="flex flex-column align-items-center text-center">
+            <div class="surface-50 border-circle flex align-items-center justify-content-center" style="width: 100px; height: 100px; margin-bottom: 1rem;">
+              <i class="ri-user-3-line text-5xl text-500"></i>
             </div>
             <h5 class="text-xl font-bold mb-1">Admin User</h5>
-            <p class="text-gray-500 mb-3">admin@comprog.com</p>
+            <p class="text-500 mb-3">admin@comprog.com</p>
             <Tag value="Administrator" severity="info" />
             
-            <div class="mt-6 w-full text-left">
-              <h6 class="text-sm font-semibold text-gray-500 uppercase mb-3">Performance</h6>
-              <div class="mb-2">
-                <div class="flex justify-between mb-1">
-                  <span class="text-sm">Project Completion</span>
-                  <span class="text-sm font-bold">85%</span>
-                </div>
-                <ProgressBar :value="85" style="height: 6px" :showValue="false" />
-              </div>
-            </div>
+
           </div>
         </div>
       </div>
 
       <!-- Details Card -->
-      <div class="cp-col-8">
-        <div class="cp-card">
-          <div class="header p-4 border-b border-gray-100 flex justify-between items-center">
-            <h5 class="font-bold text-lg">Personal Information</h5>
+      <div class="col-12 md:col-8">
+        <div class="surface-card shadow-2 border-round">
+          <div class="header p-4 border-bottom-1 surface-border flex justify-content-between align-items-center">
+            <h5 class="font-bold text-lg m-0">Personal Information</h5>
             <Button v-if="!isEditing" label="Edit" icon="pi pi-pencil" text @click="isEditing = true" />
             <div v-else class="flex gap-2">
               <Button label="Cancel" severity="secondary" text @click="cancelEdit" />
               <Button label="Save Changes" @click="saveProfile" />
             </div>
           </div>
-          <div class="cp-card-body">
-            <div class="cp-row">
-              <div class="cp-col-6 mb-4">
+          <div class="p-4">
+            <div class="grid">
+              <div class="col-12 md:col-6 mb-4">
                 <label class="block text-sm font-medium mb-2">Full Name</label>
                 <InputText v-model="form.name" class="w-full" :disabled="!isEditing" />
               </div>
-              <div class="cp-col-6 mb-4">
+              <div class="col-12 md:col-6 mb-4">
                 <label class="block text-sm font-medium mb-2">Email Address</label>
                 <InputText v-model="form.email" class="w-full" disabled />
               </div>
-              <div class="cp-col-6 mb-4">
+              <div class="col-12 md:col-6 mb-4">
                 <label class="block text-sm font-medium mb-2">Phone Number</label>
                 <InputText v-model="form.phone" class="w-full" :disabled="!isEditing" placeholder="+1 (555) 000-0000" />
               </div>
-              <div class="cp-col-6 mb-4">
+              <div class="col-12 md:col-6 mb-4">
                 <label class="block text-sm font-medium mb-2">Location</label>
                 <InputText v-model="form.location" class="w-full" :disabled="!isEditing" />
               </div>
-              <div class="cp-col-12 mb-4">
+              <div class="col-12 mb-4">
                 <label class="block text-sm font-medium mb-2">Bio</label>
                 <Textarea v-model="form.bio" rows="4" class="w-full" :disabled="!isEditing" autoResize />
               </div>
@@ -64,22 +55,22 @@
         </div>
         
         <!-- Notifications Settings -->
-        <div class="cp-card mt-4">
-          <div class="header p-4 border-b border-gray-100">
-            <h5 class="font-bold text-lg">Notification Settings</h5>
+        <div class="surface-card shadow-2 border-round mt-4">
+          <div class="header p-4 border-bottom-1 surface-border">
+            <h5 class="font-bold text-lg m-0">Notification Settings</h5>
           </div>
-          <div class="cp-card-body">
-            <div class="flex items-center justify-between mb-4">
+          <div class="p-4">
+            <div class="flex align-items-center justify-content-between mb-4">
               <div>
-                <h6 class="font-semibold">Email Notifications</h6>
-                <p class="text-sm text-gray-500">Receive updates via email</p>
+                <h6 class="font-semibold m-0">Email Notifications</h6>
+                <p class="text-sm text-500 m-0">Receive updates via email</p>
               </div>
               <ToggleSwitch v-model="form.notifications.email" />
             </div>
-            <div class="flex items-center justify-between">
+            <div class="flex align-items-center justify-content-between">
               <div>
-                <h6 class="font-semibold">Desktop Notifications</h6>
-                <p class="text-sm text-gray-500">Show popup notifications on desktop</p>
+                <h6 class="font-semibold m-0">Desktop Notifications</h6>
+                <p class="text-sm text-500 m-0">Show popup notifications on desktop</p>
               </div>
               <ToggleSwitch v-model="form.notifications.desktop" />
             </div>
@@ -94,7 +85,7 @@
 import { ref } from 'vue'
 import { useToast } from 'primevue/usetoast'
 import Tag from 'primevue/tag'
-import ProgressBar from 'primevue/progressbar'
+
 import Button from 'primevue/button'
 import InputText from 'primevue/inputtext'
 import Textarea from 'primevue/textarea'

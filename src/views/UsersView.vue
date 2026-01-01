@@ -7,8 +7,7 @@
     </div>
 
     <!-- Main Card -->
-    <div class="cp-card">
-      <div class="cp-card-body">
+    <div class="surface-card shadow-2 border-round p-4">
         <!-- PrimeVue DataTable -->
         <DataTable 
           :value="usersStore.users" 
@@ -21,11 +20,11 @@
           class="p-datatable-sm"
         >
           <template #header>
-            <div class="flex justify-between items-center">
-              <span class="p-input-icon-left">
-                <i class="pi pi-search" />
+            <div class="flex justify-content-between align-items-center">
+              <IconField iconPosition="left">
+                <InputIcon class="pi pi-search" />
                 <InputText v-model="filters['global'].value" placeholder="Search users..." />
-              </span>
+              </IconField>
             </div>
           </template>
 
@@ -110,6 +109,8 @@ import InputText from 'primevue/inputtext'
 import Dropdown from 'primevue/dropdown'
 import Password from 'primevue/password'
 import Tag from 'primevue/tag'
+import IconField from 'primevue/iconfield'
+import InputIcon from 'primevue/inputicon'
 
 const usersStore = useUsersStore()
 const toast = useToast()
