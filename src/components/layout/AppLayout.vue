@@ -40,15 +40,15 @@
       <!-- Topbar -->
       <header class="cp-page-topbar">
         <div class="cp-topbar-left">
-          <button v-if="sidebarStore.activeMenu" class="cp-topbar-btn" @click="toggleSidebar">
+          <button v-if="showHamburger" class="cp-topbar-btn" @click="toggleSidebar">
             <i :class="sidebarStore.activeMenu ? 'ri-close-line' : 'ri-menu-2-fill'"></i>
           </button>
         </div>
 
         <div class="cp-topbar-center">
-          <div class="cp-search-box-wrapper">
+          <div class="cp-search-box-wrapper" @click="searchVisible = true">
             <i class="ri-search-line cp-search-icon-overlay"></i>
-            <input type="text" placeholder="Search..." readonly>
+            <input type="text" placeholder="Search..." readonly style="cursor: pointer;">
           </div>
         </div>
 
@@ -93,6 +93,35 @@
       </div>
     </div>
 
+    <!-- Global Search Modal -->
+    <Dialog v-model:visible="searchVisible" modal :showHeader="false" :style="{ width: '50vw' }" :breakpoints="{ '960px': '75vw', '641px': '100vw' }">
+      <div class="p-4">
+        <div class="flex items-center border-b pb-2 mb-4">
+          <i class="pi pi-search text-xl mr-3 text-gray-500"></i>
+          <InputText v-model="searchQuery" placeholder="Search..." class="w-full border-none shadow-none text-lg" autofocus autocomplete="off" @keydown.esc="searchVisible = false" />
+          <Button icon="pi pi-times" text rounded severity="secondary" @click="searchVisible = false" />
+        </div>
+        
+        <div v-if="searchQuery" class="search-results">
+          <h6 class="text-sm font-semibold text-gray-500 mb-2">Results</h6>
+          <ul class="list-none p-0 m-0">
+            <li v-for="item in filteredResults" :key="item.label" class="p-2 hover:bg-gray-100 rounded cursor-pointer flex items-center" @click="navigateTo(item.to)">
+              <i :class="[item.icon, 'mr-3 text-gray-600']"></i>
+              <span>{{ item.label }}</span>
+            </li>
+            <li v-if="filteredResults.length === 0" class="text-gray-500 italic p-2">No results found</li>
+          </ul>
+        </div>
+        <div v-else>
+           <h6 class="text-sm font-semibold text-gray-500 mb-2">Recent Pages</h6>
+           <div class="flex flex-wrap gap-2">
+             <Tag value="Users" severity="info" class="cursor-pointer" @click="navigateTo('/users')" />
+             <Tag value="Profile" severity="secondary" class="cursor-pointer" @click="navigateTo('/profile')" />
+           </div>
+        </div>
+      </div>
+    </Dialog>
+
     <!-- Global Components -->
     <Toast />
     <ConfirmDialog />
@@ -101,24 +130,58 @@
 
 <script setup>
 import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
+import { useRouter, useRoute } from 'vue-router'
 import { useThemeStore } from '@/stores/themeStore'
 import { useSidebarStore } from '@/stores/sidebarStore'
 import { useToastStore } from '@/stores/toastStore'
 import { useToast } from 'primevue/usetoast'
 import Toast from 'primevue/toast'
 import ConfirmDialog from 'primevue/confirmdialog'
+import Dialog from 'primevue/dialog'
+import InputText from 'primevue/inputtext'
+import Button from 'primevue/button'
+import Tag from 'primevue/tag'
 
+const router = useRouter()
+const route = useRoute()
 const themeStore = useThemeStore()
 const sidebarStore = useSidebarStore()
 const toastStore = useToastStore()
 const toast = useToast()
 
 const showUserMenu = ref(false)
+const searchVisible = ref(false)
+const searchQuery = ref('')
+
+const searchItems = [
+  { label: 'Dashboard', icon: 'ri-dashboard-line', to: '/' },
+  { label: 'Users', icon: 'ri-user-line', to: '/users' },
+  { label: 'Profile', icon: 'ri-profile-line', to: '/profile' },
+  { label: 'Settings', icon: 'ri-settings-line', to: '/settings' }
+]
+
+const filteredResults = computed(() => {
+  if (!searchQuery.value) return []
+  return searchItems.filter(item => 
+    item.label.toLowerCase().includes(searchQuery.value.toLowerCase())
+  )
+})
 
 const themeIcon = computed(() => {
   if (themeStore.mode === 'dark') return 'ri-sun-line'
   if (themeStore.mode === 'auto') return 'ri-contrast-2-line'
   return 'ri-moon-line'
+})
+
+// Check if current page belongs to the "Pages" menu
+const isPagesRoute = computed(() => {
+  // Add other routes here if you have more menus
+  return ['/users', '/profile'].some(path => route.path.startsWith(path))
+})
+
+// Hamburger should show if menu is open OR if we are on a page that *has* a menu
+const showHamburger = computed(() => {
+  return sidebarStore.activeMenu || isPagesRoute.value
 })
 
 function handleIconClick(menuId) {
@@ -132,10 +195,21 @@ function handleIconClick(menuId) {
 }
 
 function toggleSidebar() {
-  // Toggle the current active menu (close if open, do nothing if closed)
   if (sidebarStore.activeMenu) {
+    // If open, close it
     sidebarStore.setActiveMenu(null)
+  } else {
+    // If closed, open the relevant menu based on current route
+    if (isPagesRoute.value) {
+      sidebarStore.setActiveMenu('pages')
+    }
   }
+}
+
+function navigateTo(path) {
+  router.push(path)
+  searchVisible.value = false
+  searchQuery.value = ''
 }
 
 function toggleFullscreen() {
