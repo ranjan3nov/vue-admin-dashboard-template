@@ -5,72 +5,72 @@ const router = createRouter({
   routes: [
     {
       path: '/',
-      component: () => import('../components/layout/AppLayout.vue'),
+      component: () => import('../layouts/AppLayout.vue'),
       children: [
         {
           path: '',
           name: 'dashboard',
-          component: () => import('../views/DashboardView.vue'),
+          component: () => import('../pages/DashboardView.vue'),
           meta: { title: 'Dashboard' }
         },
         {
           path: 'users',
           name: 'users',
-          component: () => import('../views/UsersView.vue'),
+          component: () => import('../pages/UsersView.vue'),
           meta: { title: 'Users' }
         },
         {
           path: 'profile',
           name: 'profile',
-          component: () => import('../views/ProfileView.vue'),
+          component: () => import('../pages/ProfileView.vue'),
           meta: { title: 'Profile' }
         }
       ]
     },
     {
       path: '/auth',
-      component: () => import('../components/layout/AuthLayout.vue'),
+      component: () => import('../layouts/AuthLayout.vue'),
       children: [
         {
           path: 'signin',
           name: 'signin',
-          component: () => import('../views/auth/SignInView.vue'),
+          component: () => import('../pages/auth/SignInView.vue'),
           meta: { title: 'Sign In' }
         },
         {
           path: 'lockscreen',
           name: 'lockscreen',
-          component: () => import('../views/auth/LockScreenView.vue'),
+          component: () => import('../pages/auth/LockScreenView.vue'),
           meta: { title: 'Lock Screen' }
         },
         {
           path: 'password-reset',
           name: 'password-reset',
-          component: () => import('../views/auth/PasswordResetView.vue'),
+          component: () => import('../pages/auth/PasswordResetView.vue'),
           meta: { title: 'Password Reset' }
         }
       ]
     },
     {
       path: '/errors',
-      component: () => import('../components/layout/AuthLayout.vue'),
+      component: () => import('../layouts/AuthLayout.vue'),
       children: [
         {
           path: '404',
           name: 'not-found',
-          component: () => import('../views/errors/NotFoundView.vue'),
+          component: () => import('../pages/errors/NotFoundView.vue'),
           meta: { title: '404 - Page Not Found' }
         },
         {
           path: '500',
           name: 'server-error',
-          component: () => import('../views/errors/ServerErrorView.vue'),
+          component: () => import('../pages/errors/ServerErrorView.vue'),
           meta: { title: '500 - Server Error' }
         },
         {
           path: 'offline',
           name: 'offline',
-          component: () => import('../views/errors/OfflineView.vue'),
+          component: () => import('../pages/errors/OfflineView.vue'),
           meta: { title: 'Offline' }
         }
       ]
@@ -85,6 +85,26 @@ const router = createRouter({
 // Update document title
 router.afterEach((to) => {
   document.title = to.meta.title ? `${to.meta.title} | Comprog` : 'Comprog'
+})
+
+// Navigation Guard
+import { useAuthStore } from '@/stores/authStore'
+
+router.beforeEach((to, from, next) => {
+  const authStore = useAuthStore()
+  const publicPages = ['/auth/signin', '/auth/lockscreen', '/auth/password-reset', '/errors/404', '/errors/500', '/errors/offline']
+  const authRequired = !publicPages.includes(to.path) && !to.path.startsWith('/errors')
+
+  if (authRequired && !authStore.isAuthenticated) {
+    return next('/auth/signin')
+  }
+
+  // Redirect to dashboard if already logged in and trying to access signin
+  if (to.path === '/auth/signin' && authStore.isAuthenticated) {
+    return next('/')
+  }
+
+  next()
 })
 
 export default router

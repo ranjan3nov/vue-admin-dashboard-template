@@ -48,7 +48,7 @@
           </Column>
         </DataTable>
       </div>
-    </div>
+
 
     <!-- Add/Edit Drawer (Sidebar) -->
     <Sidebar v-model:visible="drawerVisible" position="right" style="width: 400px" class="user-drawer">

@@ -229,6 +229,3 @@ a:hover {
     background-color: var(--color-primary);
     color: white;
 }
-
-/* Import layout styles from dashboard template */
-@import './layout.css';
