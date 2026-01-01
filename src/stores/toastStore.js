@@ -3,38 +3,21 @@ import { ref } from 'vue'
 
 export const useToastStore = defineStore('toast', () => {
     // State
-    const toasts = ref([])
-    let nextId = 0
+    const lastToast = ref(null)
 
     // Actions
-    function show(title, message, type = 'success', duration = 5000) {
-        const id = nextId++
-        const toast = {
-            id,
-            title,
-            message,
-            type,
-            removing: false
+    function show(title, message, type = 'success', duration = 3000) {
+        lastToast.value = {
+            severity: type,
+            summary: title,
+            detail: message,
+            life: duration,
+            id: Date.now() // Force change detection
         }
-
-        toasts.value.push(toast)
-
-        // Auto remove after duration
-        setTimeout(() => {
-            remove(id)
-        }, duration)
-
-        return id
     }
 
     function remove(id) {
-        const index = toasts.value.findIndex(t => t.id === id)
-        if (index !== -1) {
-            toasts.value[index].removing = true
-            setTimeout(() => {
-                toasts.value = toasts.value.filter(t => t.id !== id)
-            }, 300) // Wait for animation
-        }
+        // No-op for PrimeVue migration compatibility
     }
 
     function success(title, message) {
@@ -46,7 +29,7 @@ export const useToastStore = defineStore('toast', () => {
     }
 
     function warning(title, message) {
-        return show(title, message, 'warning')
+        return show(title, message, 'warn') // PrimeVue uses 'warn'
     }
 
     function info(title, message) {
@@ -54,7 +37,7 @@ export const useToastStore = defineStore('toast', () => {
     }
 
     return {
-        toasts,
+        lastToast, // Expose for watcher
         show,
         remove,
         success,

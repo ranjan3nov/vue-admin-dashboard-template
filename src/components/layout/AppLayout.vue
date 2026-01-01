@@ -93,22 +93,9 @@
       </div>
     </div>
 
-    <!-- Toast Container -->
-    <div class="toast-container">
-      <div v-for="toast in toastStore.toasts" :key="toast.id" 
-           class="toast" :class="[toast.type, { removing: toast.removing }]">
-        <div class="toast-icon">
-          <i :class="getToastIcon(toast.type)"></i>
-        </div>
-        <div class="toast-content">
-          <div class="toast-title">{{ toast.title }}</div>
-          <div class="toast-message">{{ toast.message }}</div>
-        </div>
-        <button class="toast-close" @click="toastStore.remove(toast.id)">
-          <i class="ri-close-line"></i>
-        </button>
-      </div>
-    </div>
+    <!-- Global Components -->
+    <Toast />
+    <ConfirmDialog />
   </div>
 </template>
 
@@ -117,10 +104,14 @@ import { ref, computed, onMounted, onUnmounted, watch } from 'vue'
 import { useThemeStore } from '@/stores/themeStore'
 import { useSidebarStore } from '@/stores/sidebarStore'
 import { useToastStore } from '@/stores/toastStore'
+import { useToast } from 'primevue/usetoast'
+import Toast from 'primevue/toast'
+import ConfirmDialog from 'primevue/confirmdialog'
 
 const themeStore = useThemeStore()
 const sidebarStore = useSidebarStore()
 const toastStore = useToastStore()
+const toast = useToast()
 
 const showUserMenu = ref(false)
 
@@ -155,15 +146,12 @@ function toggleFullscreen() {
   }
 }
 
-function getToastIcon(type) {
-  const icons = {
-    success: 'ri-checkbox-circle-line',
-    error: 'ri-close-circle-line',
-    warning: 'ri-error-warning-line',
-    info: 'ri-information-line'
+// Watch for toast requests from the store
+watch(() => toastStore.lastToast, (newToast) => {
+  if (newToast) {
+    toast.add(newToast)
   }
-  return icons[type] || icons.info
-}
+})
 
 // Close user menu when clicking outside
 function handleClickOutside(e) {
