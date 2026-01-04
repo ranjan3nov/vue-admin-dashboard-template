@@ -56,24 +56,7 @@ const isPagesRoute = computed(() => {
 
 // Hamburger should show if menu is open OR if we are on a page that *has* a menu
 const showHamburger = computed(() => {
-  return sidebarStore.activeMenu || isPagesRoute.value
-})
-
-function toggleSidebar() {
-  if (sidebarStore.activeMenu) {
-    sidebarStore.setActiveMenu(null)
-  } else {
-    if (isPagesRoute.value) {
-      sidebarStore.setActiveMenu('pages')
-    }
-  }
-}
-
-// Watch for toast requests from the store
-watch(() => toastStore.lastToast, (newToast) => {
-  if (newToast) {
-    toast.add(newToast)
-  }
+  return true // Always show hamburger as requested
 })
 
 // Update body class when sidebar state changes
@@ -83,22 +66,64 @@ function updateBodyClass() {
   } else {
     document.body.classList.remove('cp-submenu-open')
   }
+
+  // Handle Mobile Sidebar Visibility
+  if (!sidebarStore.isCollapsed) {
+    document.body.classList.add('sidebar-enable')
+  } else {
+    document.body.classList.remove('sidebar-enable')
+  }
+}
+
+function toggleSidebar() {
+  // Check for mobile breakpoint
+  if (window.innerWidth < 992) {
+      sidebarStore.toggle()
+      return
+  }
+
+  // Desktop Behavior
+  if (sidebarStore.activeMenu) {
+    sidebarStore.setActiveMenu(null)
+  } else {
+    if (isPagesRoute.value) {
+      sidebarStore.setActiveMenu('pages')
+    }
+  }
 }
 
 // Watch sidebar state changes
-watch(() => sidebarStore.activeMenu, () => {
+watch([() => sidebarStore.activeMenu, () => sidebarStore.isCollapsed], () => {
   updateBodyClass()
+})
+
+// Auto-close sidebar on route change (Mobile)
+watch(() => route.fullPath, () => {
+  if (window.innerWidth < 992) {
+    sidebarStore.collapse()
+  }
 })
 
 onMounted(() => {
   document.addEventListener('keydown', handleGlobalKeydown)
+  window.addEventListener('resize', handleResize)
+  handleResize() // Check initial size
   updateBodyClass()
 })
 
 onUnmounted(() => {
   document.removeEventListener('keydown', handleGlobalKeydown)
+  window.removeEventListener('resize', handleResize)
   document.body.classList.remove('cp-submenu-open')
 })
+
+function handleResize() {
+  if (window.innerWidth < 992) {
+      // On mobile, ensure sidebar is collapsed AND secondary menu is closed
+      if (!sidebarStore.isCollapsed) sidebarStore.collapse()
+      if (sidebarStore.activeMenu) sidebarStore.setActiveMenu(null)
+  }
+}
 
 function handleGlobalKeydown(e) {
   // Toggle search with Cmd+K or Ctrl+K
