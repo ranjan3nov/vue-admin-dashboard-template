@@ -27,6 +27,7 @@ export const useSidebarStore = defineStore('sidebar', () => {
 
     function collapse() {
         isCollapsed.value = true
+        activeMenu.value = null
         localStorage.setItem('comprog-dashboard-sidebar-state', 'collapsed')
     }
 
