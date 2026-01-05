@@ -10,6 +10,7 @@ import ToastService from 'primevue/toastservice'
 import ConfirmationService from 'primevue/confirmationservice'
 
 import 'primeflex/primeflex.css'
+import 'primeicons/primeicons.css'
 
 // Import global styles
 import './styles/global.css'
@@ -31,5 +32,8 @@ app.use(PrimeVue, {
 })
 app.use(ToastService)
 app.use(ConfirmationService)
+
+import Tooltip from 'primevue/tooltip'
+app.directive('tooltip', Tooltip)
 
 app.mount('#app')
