@@ -3,13 +3,27 @@ import { ref } from 'vue'
 
 export const useUsersStore = defineStore('users', () => {
     // Mock Data
-    const users = ref([
-        { id: 1, name: 'Admin User', email: 'admin@comprog.com', role: 'Admin', status: 'Active' },
-        { id: 2, name: 'John Doe', email: 'john@example.com', role: 'Editor', status: 'Active' },
-        { id: 3, name: 'Jane Smith', email: 'jane@example.com', role: 'Viewer', status: 'Inactive' },
-        { id: 4, name: 'Mike Johnson', email: 'mike@example.com', role: 'Editor', status: 'Active' },
-        { id: 5, name: 'Sarah Williams', email: 'sarah@example.com', role: 'Viewer', status: 'Active' }
-    ])
+    // Mock Data Generator
+    const generateUsers = (count) => {
+        const rolesList = ['Admin', 'Editor', 'Viewer']
+        const statusesList = ['Active', 'Inactive']
+        const firstNames = ['James', 'Mary', 'John', 'Patricia', 'Robert', 'Jennifer', 'Michael', 'Linda', 'William', 'Elizabeth', 'David', 'Barbara', 'Richard', 'Susan', 'Joseph', 'Jessica', 'Thomas', 'Sarah', 'Charles', 'Karen']
+        const lastNames = ['Smith', 'Johnson', 'Williams', 'Brown', 'Jones', 'Garcia', 'Miller', 'Davis', 'Rodriguez', 'Martinez', 'Hernandez', 'Lopez', 'Gonzalez', 'Wilson', 'Anderson', 'Thomas', 'Taylor', 'Moore', 'Jackson', 'Martin']
+
+        return Array.from({ length: count }, (_, i) => {
+            const firstName = firstNames[Math.floor(Math.random() * firstNames.length)]
+            const lastName = lastNames[Math.floor(Math.random() * lastNames.length)]
+            return {
+                id: i + 1,
+                name: `${firstName} ${lastName}`,
+                email: `${firstName.toLowerCase()}.${lastName.toLowerCase()}${i}@example.com`,
+                role: rolesList[Math.floor(Math.random() * rolesList.length)],
+                status: statusesList[Math.floor(Math.random() * statusesList.length)]
+            }
+        })
+    }
+
+    const users = ref(generateUsers(120)) // Generate 120 users for extensive pagination testing
 
     const roles = ref([
         { label: 'Admin', value: 'Admin' },
