@@ -26,6 +26,12 @@ const router = createRouter({
           meta: { title: 'Advanced Users List' }
         },
         {
+          path: 'sales/invoices',
+          name: 'sales-invoices',
+          component: () => import('../pages/Sales/index.vue'),
+          meta: { title: 'Sales Invoices' }
+        },
+        {
           path: 'profile',
           name: 'profile',
           component: () => import('../pages/ProfileView.vue'),

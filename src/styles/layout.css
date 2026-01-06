@@ -254,6 +254,12 @@ ul {
     background-color: rgba(64, 81, 137, 0.05);
 }
 
+.cp-submenu-link.active {
+    color: var(--color-primary);
+    font-weight: 700;
+    background-color: rgba(64, 81, 137, 0.1);
+}
+
 [data-layout-mode="dark"] .cp-submenu-link:hover {
     color: #fff;
     background-color: rgba(255, 255, 255, 0.05);
