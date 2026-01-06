@@ -20,6 +20,12 @@ const router = createRouter({
           meta: { title: 'Users' }
         },
         {
+          path: 'users/advanced',
+          name: 'users-advanced',
+          component: () => import('../pages/User/AdvancedIndex.vue'),
+          meta: { title: 'Advanced Users List' }
+        },
+        {
           path: 'profile',
           name: 'profile',
           component: () => import('../pages/ProfileView.vue'),

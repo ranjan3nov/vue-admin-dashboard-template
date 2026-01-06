@@ -21,9 +21,14 @@
         <div v-if="sidebarStore.activeMenu === 'pages'" class="cp-submenu-content">
           <div class="cp-submenu-title" style="font-size: 16px; margin-bottom: 20px;">Pages</div>
           
-          <div class="cp-submenu-title" style="font-size: 13px; text-transform: none; font-weight: 600;">Management</div>
+          <div class="cp-submenu-title" style="font-size: 13px; text-transform: none; font-weight: 600;">Users Management</div>
           <ul class="cp-submenu-list">
-            <li><router-link to="/users" class="cp-submenu-link" active-class="active">Users</router-link></li>
+            <li><router-link to="/users" class="cp-submenu-link" exact-active-class="active">Users List</router-link></li>
+            <li><router-link to="/users/advanced" class="cp-submenu-link" active-class="active">Advanced List</router-link></li>
+          </ul>
+
+          <div class="cp-submenu-title" style="font-size: 13px; text-transform: none; font-weight: 600; margin-top: 1rem;">Account</div>
+          <ul class="cp-submenu-list">
             <li><router-link to="/profile" class="cp-submenu-link" active-class="active">Profile</router-link></li>
           </ul>
         </div>
